@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diverge · Ten-word challenge</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/explore.js"></script>
+<script defer src="/assets/app.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<a href="#home" aria-label="Diverge home"><strong><svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true"><path fill="#ff7375" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6" d="M17 2h10v9l7-7 7 7-8 7h9v9h-9l7 7-7 7-7-8v9h-9v-9l-7 7-7-7 8-7H2v-9h9l-7-7 7-7 6 8Z"/><circle cx="22" cy="22" r="5"/></svg>Diverge</strong></a>
+<nav aria-label="Main">
+<a href="#home">Home</a><a href="#challenge">Challenge</a><a href="#results">Results</a><a href="#history">History</a><a href="#how">How it works</a><a href="#about">About</a>
+</nav>
+</div></header>
+<main class="wrap" tabindex="-1">
+<section data-page="home" class="landing">
+<div>
+<span class="tag">✦ &nbsp; THE TEN-WORD CHALLENGE</span>
+<h1>How far can<br>your words<br><mark>travel?</mark></h1>
+<p>Choose ten words that have as little in common as possible. Or try Reverse, Speed or Word Bridge in the challenge menu.</p>
+<a class="primary" href="#challenge">Start challenge <span>→</span></a>
+</div>
+<div class="art"><img src="/assets/planet.svg" alt=""><b>10 words</b><b>45 connections</b></div>
+</section>
+<section data-page="challenge" class="split" hidden>
+<section class="intro">
+<span class="tag">✦ &nbsp; WORD CHALLENGE</span>
+<h1>Ten words.<br>How far can<br>you <mark>go?</mark></h1>
+<p id="instructions"></p>
+<img src="/assets/planet.svg" alt="">
+</section>
+<section class="card">
+<form novalidate>
+
+<div class="bar"><h2>Your words</h2><output aria-live="polite">0 / 10</output></div>
+<div class="inside">
+<div id="modes">
+<label for="mode">Challenge</label>
+<select id="mode">
+<option value="classic">Classic</option>
+<option value="reverse">Reverse Challenge</option>
+<option value="speed">Speed Challenge</option>
+<option value="bridge">Word Bridge</option>
+</select>
+<button type="button" id="newPair" hidden>New pair</button>
+<strong id="clock" role="timer" hidden></strong>
+<button type="button" id="start" hidden>Start 60 seconds</button>
+</div>
+<div id="fields"></div>
+<p id="notice" role="alert"></p>
+<small>Results stay in this browser. Clear them in History.</small>
+<button class="primary">Calculate my score <span>→</span></button>
+<button type="reset">↺ &nbsp; Clear all</button>
+</div>
+</form></section></section>
+<section data-page="results" hidden><div class="split">
+<div class="intro"><span class="tag">✦ &nbsp; WORD DIVERSITY</span>
+<h1>Your <mark>results</mark></h1><p id="resultStatus"></p><p id="wordList"></p>
+<a href="#history">Browse history →</a></div>
+<section class="card" id="resultCard" hidden>
+<div class="bar"><h2 tabindex="-1">Your results</h2><b id="pairCount">45 pairs</b></div>
+<div class="inside">
+<div class="score"></div>
+<strong id="resultMode"></strong>
+<p id="meaning"></p>
+<div id="links"></div>
+<div id="pairs"></div>
+<button id="jump">Explore word connections ↓</button>
+<details><summary>Word breakdown</summary><p>Average distance from the other nine words, scaled by 100. This includes all pairs even in Word Bridge.</p><ol></ol></details>
+<button class="primary" id="again">Try again <span>→</span></button>
+<button id="edit">Edit my words</button>
+</div></section>
+</div>
+<section id="explorer" class="card" hidden>
+<div class="bar"><h2 tabindex="-1">Word connections</h2><span>✦</span></div>
+<div class="exploreBody">
+<p id="chartMessage" role="status"></p>
+<div id="charts">
+<div class="switch"><button id="mapView">Semantic Universe</button><button id="heatView">Heatmap</button></div>
+<div class="plots">
+<div id="universe">
+<p>Pick a word to trace its connections. Drag words to rearrange the map. Positions are approximate and moving them leaves your score unchanged.</p>
+<div class="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="resetMap">Reset map</button></div>
+<div id="viewport" tabindex="0" aria-label="Scrollable word map"><div id="sky"><svg viewBox="0 0 760 560" aria-hidden="true"></svg></div></div>
+</div>
+<div id="heat" hidden>
+<p>Hover, focus or tap a square to compare two words. Each number is their distance multiplied by 100. Dashes mark a word paired with itself.</p>
+<div class="scale"><b>0 · Close</b><b>100</b><b>200 · Far</b></div>
+<div class="scroll" tabindex="0" aria-label="Scrollable distance table"><table aria-label="Word distances"></table></div>
+</div>
+<aside>
+<label for="anchorWord">Explore a word</label>
+<select id="anchorWord"></select>
+<p id="comparison" aria-live="polite"></p>
+<h3>Nearest to farthest</h3>
+<div id="neighbours"></div>
+</aside>
+</div></div></div></section>
+</section>
+<section data-page="history" class="reader" hidden>
+<span class="tag">✦ &nbsp; THIS BROWSER ONLY</span>
+<h1>Your <mark>history</mark></h1>
+<p>Open a past attempt to see its score and word breakdown.</p>
+<div id="attempts"></div>
+<button id="clear" hidden>Clear history</button>
+</section>
+<section data-page="how" class="reader" hidden>
+<span class="tag">✦ &nbsp; BEHIND THE SCORE</span>
+<h1>How it <mark>works</mark></h1>
+<article><h2>01 &nbsp; Pick ten nouns</h2><p>Type one English noun per field or paste a list separated by commas or spaces. Avoid names and phrases. Singular and plural forms count as one word.</p></article>
+<article><h2>02 &nbsp; Compare every pair</h2><p>GloVe represents words using patterns from written English. Words that appear in similar contexts tend to be closer together. Comparing each of your ten words with the other nine gives 45 unique pairs.</p></article>
+<article><h2>03 &nbsp; Read the score</h2><p>We average the 45 distances and multiply by 100. For example, an average distance of 0.85 gives a score of 85. A higher score means a more varied list. It can exceed 100. Each word’s breakdown uses only its nine comparisons.</p></article>
+<article><h2>04 &nbsp; Change the goal</h2><p>Classic and Speed reward variety. Speed gives you 60 seconds. Reverse rewards a low score, so think of related words.</p><p>Word Bridge gives you two endpoints. Add eight nouns in order. Only the nine consecutive links count toward your score. Smaller steps mean a lower, better score. The map still shows all 45 pairs.</p></article>
+<a class="primary" href="#challenge">Take the challenge <span>→</span></a>
+</section>
+<section data-page="about" class="reader" hidden>
+<span class="tag">✦ &nbsp; THE PROJECT</span>
+<h1>About <mark>Diverge</mark></h1>
+<article><h2>One small experiment</h2><p>How hard is it to think of ten unrelated things? Diverge turns that question into a word game inspired by the Divergent Association Task. This version scores all ten words, so its results aren't directly comparable with published test scores.</p></article>
+<article><h2>What a score leaves out</h2><p>A model can miss a double meaning or a connection that matters to you. The score describes one list of words. It can’t measure your overall creativity.</p></article>
+<article><h2>Built to run locally</h2><p>WordNet checks the nouns and GloVe compares them on your computer. This browser keeps completed attempts until you clear <a href="#history">History</a> or remove site data. Anyone using this browser profile can see them.</p></article>
+<a class="primary" href="#how">How it works <span>→</span></a>
+</section>
+</main>
+<footer class="wrap">Diverge &nbsp; ✦ &nbsp; Runs on your computer</footer>
+</body></html>
