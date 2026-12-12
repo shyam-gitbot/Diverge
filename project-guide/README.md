@@ -155,7 +155,7 @@ Uvicorn listens for connections. FastAPI directs requests to functions. Pydantic
 | [web/index.html](../web/index.html) | `data-page`, `mode`, `explorer` | Six sections for Home, Challenge, Results, History, How it works and About |
 | [web/app.js](../web/app.js) | `submitWords`, `saveResult`, `render` | Inputs, timer, rules, navigation and browser history |
 | [web/explore.js](../web/explore.js) | `project`, `layout`, `exploreResult` | Projection, selection, dragging and heatmap |
-| [web/style.css](../web/style.css) and [planet.svg](../web/planet.svg) | `.split`, `.plots`, `#sky` | Responsive layouts and local illustration inspired by [the supplied reference](../ui_design_idea.png) |
+| [web/style.css](../web/style.css) and [planet.svg](../web/planet.svg) | `.split`, `.plots`, `#sky` | Responsive layouts and an original planet illustration |
 | [setup.sh](../setup.sh) and [run.sh](../run.sh) | Environment setup and server command | Installation versus everyday launch |
 | [test_diverge.py](../test_diverge.py), [test_modes.cjs](../test_modes.cjs), [test_explore.cjs](../test_explore.cjs) | Assertions | Examples of behavior that should survive changes |
 
